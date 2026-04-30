@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::titulo}, ~{::contenido})}">
+<head>
+    <titulo>Salas</titulo>
+</head>
+<body>
+<contenido>
+
+    <style>
+        .btn-nuevo-evento {
+            background: linear-gradient(90deg, #7b2ff7 0%, #9b4dff 100%);
+            border: none;
+            font-size: 15px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-nuevo-evento:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(123, 47, 247, 0.25);
+            color: white !important;
+        }
+    </style>
+
+    <div class="page-header">
+        <h3 class="page-title">
+            <span class="page-title-icon bg-gradient-success text-white me-2">
+                <i class="mdi mdi-office-building"></i>
+            </span> Salas Disponibles
+        </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/}">Inicio</a></li>
+                <li class="breadcrumb-item active">Salas</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-12 d-flex justify-content-end">
+            <a th:href="@{/salas/nuevo}"
+               class="btn btn-nuevo-evento text-white fw-bold px-4 py-2 rounded-pill shadow">
+                <i class="mdi mdi-plus-circle me-2"></i> Nueva Sala
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 grid-margin stretch-card" th:each="sala : ${salas}">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h4 class="card-title" th:text="${sala.nombre}"></h4>
+                        <label th:if="${sala.activa}" class="badge badge-gradient-success">Activa</label>
+                        <label th:unless="${sala.activa}" class="badge badge-gradient-danger">Inactiva</label>
+                    </div>
+                    <p class="card-description" th:text="${sala.descripcion}"></p>
+                    <div class="d-flex align-items-center mt-3">
+                        <i class="mdi mdi-account-multiple text-primary me-2 mdi-24px"></i>
+                        <div>
+                            <p class="mb-0 text-muted">Capacidad</p>
+                            <h5 class="mb-0" th:text="${sala.capacidad} + ' personas'"></h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 text-center py-5" th:if="${#lists.isEmpty(salas)}">
+            <i class="mdi mdi-office-building-remove mdi-48px text-muted d-block mb-2"></i>
+            <p class="text-muted">No hay salas registradas</p>
+        </div>
+    </div>
+</contenido>
+</body>
+</html>

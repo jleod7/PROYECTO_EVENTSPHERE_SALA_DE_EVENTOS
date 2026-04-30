@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::titulo}, ~{::contenido})}">
+<head>
+    <titulo>Nuevo Evento</titulo>
+</head>
+<body>
+<contenido>
+    <div class="page-header">
+        <h3 class="page-title">
+            <span class="page-title-icon bg-gradient-primary text-white me-2">
+                <i class="mdi mdi-calendar-plus"></i>
+            </span> Nuevo Evento
+        </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/eventos}">Eventos</a></li>
+                <li class="breadcrumb-item active">Nuevo</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Datos del Evento</h4>
+                    <form th:action="@{/eventos/guardar}" method="post">
+
+                        <div class="form-group">
+                            <label>Nombre del Evento</label>
+                            <input type="text" name="nombre" class="form-control"
+                                   placeholder="Ej: Conferencia Tech 2026" required/>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Fecha y Hora Inicio</label>
+                                    <input type="datetime-local" name="fechaInicio"
+                                           class="form-control" required/>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Fecha y Hora Fin</label>
+                                    <input type="datetime-local" name="fechaFin"
+                                           class="form-control" required/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Asistentes Estimados</label>
+                            <input type="number" name="asistentesEstimados"
+                                   class="form-control" min="1" required/>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sala</label>
+                            <select name="salaId" class="form-control" required>
+                                <option value="">-- Seleccionar Sala --</option>
+                                <option th:each="sala : ${salas}"
+                                        th:value="${sala.id}"
+                                        th:text="${sala.nombre} + ' (Cap: ' + ${sala.capacidad} + ')'">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Cliente</label>
+                            <select name="clienteId" class="form-control" required>
+                                <option value="">-- Seleccionar Cliente --</option>
+                                <option th:each="cliente : ${clientes}"
+                                        th:value="${cliente.id}"
+                                        th:text="${cliente.nombre} + ' ' + ${cliente.apellido}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-gradient-primary me-2">
+                                <i class="mdi mdi-check-circle me-1"></i> Guardar
+                            </button>
+                            <a th:href="@{/eventos}" class="btn btn-light">
+                                <i class="mdi mdi-arrow-left me-1"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title text-warning">
+                        <i class="mdi mdi-alert me-1"></i> Condiciones de Registro
+                    </h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="mdi mdi-circle-small text-primary"></i>
+                            Máximo <strong>6 eventos</strong> por día
+                        </li>
+                        <li class="mb-2">
+                            <i class="mdi mdi-circle-small text-primary"></i>
+                            Máximo <strong>3 eventos simultáneos</strong>
+                        </li>
+                        <li class="mb-2">
+                            <i class="mdi mdi-circle-small text-primary"></i>
+                            Asistentes no deben superar la <strong>capacidad de la sala</strong>
+                        </li>
+                        <li class="mb-2">
+                            <i class="mdi mdi-circle-small text-primary"></i>
+                            No puede haber <strong>conflicto de horario</strong> en la misma sala
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</contenido>
+</body>
+</html>

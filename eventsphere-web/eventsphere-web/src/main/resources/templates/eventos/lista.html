@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::titulo}, ~{::contenido})}">
+<head>
+    <titulo>Eventos</titulo>
+</head>
+<body>
+<contenido>
+
+    <style>
+        .btn-nuevo-evento {
+            background: linear-gradient(90deg, #7b2ff7 0%, #9b4dff 100%);
+            border: none;
+            font-size: 15px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-nuevo-evento:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(123, 47, 247, 0.25);
+            color: white !important;
+        }
+
+        .btn-accion {
+            min-width: 110px;
+        }
+    </style>
+
+    <div class="page-header">
+        <h3 class="page-title">
+            <span class="page-title-icon bg-gradient-primary text-white me-2">
+                <i class="mdi mdi-calendar-check"></i>
+            </span>
+            Eventos del Mes
+        </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/}">Inicio</a></li>
+                <li class="breadcrumb-item active">Eventos</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row">
+        <div class="col-12 grid-margin stretch-card">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                        <h4 class="card-title mb-0 fw-bold text-dark">Listado de Eventos</h4>
+
+                        <a th:href="@{/eventos/nuevo}"
+                           class="btn btn-nuevo-evento text-white fw-bold px-4 py-2 rounded-pill shadow">
+                            <i class="mdi mdi-plus-circle me-2"></i> Nuevo Evento
+                        </a>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre del Evento</th>
+                                    <th>Sala</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Fecha Fin</th>
+                                    <th>Asistentes</th>
+                                    <th>Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="evento : ${eventos}">
+                                    <td th:text="${evento.id}"></td>
+                                    <td th:text="${evento.nombre}"></td>
+                                    <td>
+                                        <span th:each="sala : ${salas}"
+                                              th:if="${sala.id == evento.salaId}"
+                                              th:text="${sala.nombre}"></span>
+                                    </td>
+                                    <td th:text="${evento.fechaInicio}"></td>
+                                    <td th:text="${evento.fechaFin}"></td>
+                                    <td th:text="${evento.asistentesEstimados}"></td>
+                                    <td>
+                                        <span th:if="${evento.estado == 'PROGRAMADO'}"
+                                              class="badge bg-success">
+                                            PROGRAMADO
+                                        </span>
+                                        <span th:unless="${evento.estado == 'PROGRAMADO'}"
+                                              class="badge bg-danger">
+                                            CANCELADO
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center align-items-center flex-wrap gap-2">
+                                            <a th:if="${evento.estado == 'PROGRAMADO'}"
+                                               th:href="@{/eventos/cancelar/{id}(id=${evento.id})}"
+                                               class="btn btn-warning btn-sm btn-accion"
+                                               onclick="return confirm('¿Cancelar este evento?')">
+                                                <i class="mdi mdi-cancel me-1"></i> Cancelar
+                                            </a>
+
+                                            <a th:href="@{/eventos/eliminar/{id}(id=${evento.id})}"
+                                               class="btn btn-danger btn-sm"
+                                               onclick="return confirm('¿Eliminar este evento?')">
+                                                <i class="mdi mdi-delete"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(eventos)}">
+                                    <td colspan="8" class="text-center text-muted py-4">
+                                        <i class="mdi mdi-calendar-remove mdi-36px d-block mb-2"></i>
+                                        No hay eventos este mes
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</contenido>
+</body>
+</html>
